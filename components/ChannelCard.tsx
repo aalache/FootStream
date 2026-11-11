@@ -1,35 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
+import { memo } from "react";
 
 interface ChannelCardProps {
   channel: Channel;
-  selectedChannel: Channel | null;
+  isSelected: Boolean;
   setSelectedChannel: (channel: Channel | null) => void;
 }
 
 const ChannelCard = ({
   channel,
-  selectedChannel,
+  isSelected,
   setSelectedChannel,
 }: ChannelCardProps) => {
   if (!channel) {
     return null;
   }
-  const { category_id, name, stream_id, stream_icon } = channel;
-  const isSelected = selectedChannel?.stream_id === stream_id;
+  const { name, stream_id, stream_icon } = channel;
 
   return (
     <Link
       href={`/live`}
-      className={`flex items-center justify-between space-y-2 rounded-md p-3 border border-slate-800/50  gap-2 ${isSelected ? "bg-neon-green/20 border-neon-green" : ""}`}
+      className={`flex h-18 items-center justify-between space-y-2 rounded-md p-3 border border-slate-800/50  gap-2 ${isSelected ? "bg-neon-green/20 border-neon-green" : ""}`}
       onClick={() => setSelectedChannel(channel)}
     >
-      <div key={stream_id} className="flex items-center gap-2">
+      <div className="flex items-center gap-2">
         <Image
           src={String(stream_icon)}
           alt="channel icon"
-          width={50}
-          height={50}
+          width={45}
+          height={45}
         />
         <h1>{name}</h1>
       </div>
@@ -41,4 +41,10 @@ const ChannelCard = ({
   );
 };
 
-export default ChannelCard;
+export default memo(ChannelCard, (prevProps, nextProps) => {
+  return (
+    prevProps.channel.stream_id === nextProps.channel.stream_id &&
+    prevProps.isSelected === nextProps.isSelected &&
+    prevProps.setSelectedChannel == nextProps.setSelectedChannel
+  );
+});

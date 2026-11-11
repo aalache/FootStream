@@ -14,9 +14,6 @@ export default function IptvPlayer({ src }: Props) {
   useEffect(() => {
     const video = videoRef.current;
 
-    // console.log("[Player] useEffect started", { src });
-    // console.log("[Player] video element exists:", !!video);
-
     if (!video || !src) {
       console.warn("[Player] Missing video element or stream URL");
       return;
@@ -27,38 +24,18 @@ export default function IptvPlayer({ src }: Props) {
     setError("");
 
     if (Hls.isSupported()) {
-      // console.log("[Player] Using hls.js for debugging");
-
       hls = new Hls();
-
-      // hls.on(Hls.Events.MANIFEST_LOADED, (_event, data) => {
-      //     console.log("[Player] Manifest loaded:", data.url);
-      // });
-
-      // hls.on(Hls.Events.FRAG_LOADING, (_event, data) => {
-      //     console.log("[Player] Segment URL:", data.frag.url);
-      // });
-
-      // hls.on(Hls.Events.ERROR, (_event, data) => {
-      //     console.error("[Player] HLS error:", {
-      //     type: data.type,
-      //     details: data.details,
-      //     fatal: data.fatal,
-      //     status: data.response?.code,
-      //     });
-      // });
 
       hls.loadSource(src);
       hls.attachMedia(video);
     } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      console.log("[Player] Using native HLS");
       video.src = src;
     } else {
       setError("HLS playback is not supported.");
     }
 
     return () => {
-      console.log("[Player] Cleaning up");
+      // console.log("[Player] Cleaning up");
       hls?.destroy();
       video.pause();
       video.removeAttribute("src");

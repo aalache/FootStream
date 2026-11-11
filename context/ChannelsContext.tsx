@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 interface ChannelsContextType {
   channelsList: Channel[] | null;
@@ -58,15 +58,18 @@ export function ChannelsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [channelsList]);
 
+  const contextValue = useMemo(
+    () => ({
+      channelsList,
+      setChannelsList,
+      selectedStream,
+      setSelectedStream,
+    }),
+    [channelsList, selectedStream],
+  );
+
   return (
-    <ChannelsContext.Provider
-      value={{
-        channelsList,
-        setChannelsList,
-        selectedStream,
-        setSelectedStream,
-      }}
-    >
+    <ChannelsContext.Provider value={contextValue}>
       {children}
     </ChannelsContext.Provider>
   );

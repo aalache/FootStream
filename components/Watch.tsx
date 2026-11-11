@@ -44,7 +44,7 @@ const Watch = ({ stream_url }: Props) => {
               <ChannelCard
                 key={channel.stream_id}
                 channel={channel}
-                selectedChannel={selectedStream}
+                isSelected={selectedStream?.stream_id === channel.stream_id}
                 setSelectedChannel={setSelectedStream}
               />
             ))

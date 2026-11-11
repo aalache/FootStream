@@ -10,7 +10,6 @@ interface Props {
 const ClientLivePage = ({ stream_url }: Props) => {
   //   const streamUrl = `${process.env.XTREAM_BASE_URL}/live/${process.env.XTREAM_USERNAME}/${process.env.XTREAM_PASSWORD}/${stream_id}.m3u8`;
 
-  console.log("stream url:", stream_url);
   const { selectedStream } = useChannels();
 
   if (!selectedStream) {
@@ -18,8 +17,6 @@ const ClientLivePage = ({ stream_url }: Props) => {
   }
 
   stream_url += `/${selectedStream.stream_id}.m3u8`;
-
-  console.log("stream url with stream Id:", stream_url);
 
   return <Watch stream_url={stream_url} />;
 };

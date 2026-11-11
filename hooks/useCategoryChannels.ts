@@ -1,13 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 
-async function fetchChannels(categoryId: string): Promise<Channel[]> {
+async function fetchChannels(
+  categoryId: string,
+  signal: AbortSignal,
+): Promise<Channel[]> {
   const params = new URLSearchParams({
     type: "channels",
     categoryId,
   });
 
   const response = await fetch(`/api/iptv/?${params.toString()}`, {
-    // signal: signal,
+    signal: signal,
   });
 
   if (!response.ok) {
@@ -26,7 +29,12 @@ async function fetchChannels(categoryId: string): Promise<Channel[]> {
 export function useCategoryChannels(categoryId: string) {
   return useQuery({
     queryKey: ["channels", categoryId],
-    queryFn: () => fetchChannels(categoryId),
+    queryFn: ({ signal }) => fetchChannels(categoryId, signal),
     enabled: Boolean(categoryId),
+    staleTime: Infinity,
+    gcTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
   });
 }
