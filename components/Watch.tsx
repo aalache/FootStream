@@ -2,8 +2,10 @@
 
 import IptvPlayer from "./IptvPlayer";
 import ChannelCard from "@/components/ChannelCard";
-import { useChannels } from "@/context/ChannelsContext";
+import { useChannels } from "@/context/ChannelsListContext";
+import { useSelectedStream } from "@/context/SelectedStreamContext";
 import Image from "next/image";
+import { useEffect } from "react";
 
 interface Props {
   stream_url: string;
@@ -12,7 +14,12 @@ interface Props {
 const Watch = ({ stream_url }: Props) => {
   //# HLS to xtream code api  https://YOUR_SERVER/live/USERNAME/PASSWORD/STREAM_ID.m3u8
 
-  const { channelsList, selectedStream, setSelectedStream } = useChannels();
+  const { channelsList } = useChannels();
+  const { selectedStream, setSelectedStream } = useSelectedStream();
+
+  useEffect(() => {
+    console.log("selectedStream : ", selectedStream);
+  }, [selectedStream]);
 
   if (!stream_url) {
     return <p>Live Stream is not configured.</p>;
@@ -45,7 +52,7 @@ const Watch = ({ stream_url }: Props) => {
                 key={channel.stream_id}
                 channel={channel}
                 isSelected={selectedStream?.stream_id === channel.stream_id}
-                setSelectedChannel={setSelectedStream}
+                setSelectedStream={setSelectedStream}
               />
             ))
           )}

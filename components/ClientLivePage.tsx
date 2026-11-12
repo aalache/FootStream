@@ -1,6 +1,6 @@
 "use client";
 
-import { useChannels } from "@/context/ChannelsContext";
+import { useChannels } from "@/context/ChannelsListContext";
 import Watch from "./Watch";
 
 interface Props {

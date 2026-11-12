@@ -1,4 +1,4 @@
-import { useChannels } from "@/context/ChannelsContext";
+import { useChannels } from "@/context/ChannelsListContext";
 import ClientLivePage from "@/components/ClientLivePage";
 
 const LivePage = () => {

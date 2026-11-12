@@ -5,24 +5,24 @@ import { memo } from "react";
 interface ChannelCardProps {
   channel: Channel;
   isSelected: Boolean;
-  setSelectedChannel: (channel: Channel | null) => void;
+  setSelectedStream: (channel: Channel | null) => void;
 }
 
 const ChannelCard = ({
   channel,
   isSelected,
-  setSelectedChannel,
+  setSelectedStream,
 }: ChannelCardProps) => {
   if (!channel) {
     return null;
   }
-  const { name, stream_id, stream_icon } = channel;
+  const { name, stream_icon } = channel;
 
   return (
     <Link
       href={`/live`}
       className={`flex h-18 items-center justify-between space-y-2 rounded-md p-3 border border-slate-800/50  gap-2 ${isSelected ? "bg-neon-green/20 border-neon-green" : ""}`}
-      onClick={() => setSelectedChannel(channel)}
+      onClick={() => setSelectedStream(channel)}
     >
       <div className="flex items-center gap-2">
         <Image
@@ -30,6 +30,7 @@ const ChannelCard = ({
           alt="channel icon"
           width={45}
           height={45}
+          className="h-auto w-auto"
         />
         <h1>{name}</h1>
       </div>
@@ -45,6 +46,6 @@ export default memo(ChannelCard, (prevProps, nextProps) => {
   return (
     prevProps.channel.stream_id === nextProps.channel.stream_id &&
     prevProps.isSelected === nextProps.isSelected &&
-    prevProps.setSelectedChannel == nextProps.setSelectedChannel
+    prevProps.setSelectedStream == nextProps.setSelectedStream
   );
 });

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import { ChannelsProvider } from "@/context/ChannelsContext";
+import { ChannelsProvider } from "@/context/ChannelsListContext";
 import QueryProvider from "@/providers/QueryProvider";
+import { StreamProvider } from "@/context/SelectedStreamContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,10 +34,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {process.env.NODE_ENV === "development" && (
+          <script src="https://unpkg.com/react-scan/dist/auto.global.js" crossOrigin="anonymous" />
+        )}
         <QueryProvider>
           <ChannelsProvider>
-            <Navbar />
-            {children}
+            <StreamProvider>
+              <Navbar />
+              {children}
+            </StreamProvider>
           </ChannelsProvider>
         </QueryProvider>
       </body>
