@@ -15,7 +15,7 @@ export default function Navbar() {
 
       {/* Nav items */}
       <nav className="inline-flex items-center space-x-8 text-[15px] font-medium">
-        <Link href={"/"} className="text-white hover:text-fs-green transition-colors ease-in-out duration-200">Home</Link>
+        <Link href={"/home"} className="text-white hover:text-fs-green transition-colors ease-in-out duration-200">Home</Link>
         <Link href={"/categories"} className="text-slate-400 hover:text-fs-green transition-colors ease-in-out duration-200">Categories</Link>
         <Link href={"/categories"} className="text-slate-400 hover:text-fs-green transition-colors ease-in-out duration-200">Channels</Link>
       </nav>

@@ -2,11 +2,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import CategoryCard from "@/components/CategoryCard";
 import { useCategories } from "@/hooks/useCategories";
-import { effect, signal } from "@preact/signals-react";
+import { signal } from "@preact/signals-react";
 import Channels from "@/components/Channels";
 import { useSignals } from "@preact/signals-react/runtime";
 
-const categoryId = signal<string>("");
+export const categoryId = signal<string>("");
 
 const CategoriesPage = () => {
   // Fetch Categories
@@ -44,7 +44,6 @@ const CategoriesPage = () => {
                 name={category.category_name}
                 category_id={category.category_id}
                 isSelected={category.category_id === categoryId.value}
-                categoryId={categoryId}
               />
             ))}
           </div>
@@ -52,7 +51,7 @@ const CategoriesPage = () => {
       </div>
 
       {/* Channels List */}
-      <Channels categoryId={categoryId} />
+      <Channels  />
     </main>
   );
 };

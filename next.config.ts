@@ -23,7 +23,16 @@ const nextConfig: NextConfig = {
       new URL('https://assets.football-logos.cc/logos/**'),
       new URL('https://iili.io/**'),
     ]
-  }
+  },
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/home',
+        permanent: true,
+      }
+    ]
+  },
 };
 
 export default nextConfig;

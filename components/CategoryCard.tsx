@@ -1,3 +1,4 @@
+import { categoryId } from "@/app/categories/page";
 import { effect, Signal } from "@preact/signals-react";
 import { useSignals } from "@preact/signals-react/runtime";
 import { memo } from "react";
@@ -6,15 +7,14 @@ interface CategoryCardProps {
   name: string;
   category_id: string;
   isSelected: boolean;
-  categoryId: Signal<string>;
 }
 
 const CategoryCard = ({
   name,
   category_id,
   isSelected,
-  categoryId,
 }: CategoryCardProps) => {
+  
   const handleCategoryClick = () => {
     categoryId.value = category_id;
   };
@@ -38,6 +38,5 @@ export default memo(CategoryCard, (prevProps, nextProps) => {
     prevProps.category_id === nextProps.category_id &&
     prevProps.name === nextProps.name &&
     prevProps.isSelected === nextProps.isSelected
-    // prevProps.categoryId.value === nextProps.categoryId.value
   );
 });

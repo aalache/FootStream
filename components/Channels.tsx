@@ -1,21 +1,18 @@
 "use client";
 
-import { useChannels } from "@/context/ChannelsListContext";
-import { useSelectedStream } from "@/context/SelectedStreamContext";
+// import { useChannels } from "@/context/ChannelsListContext";
 import { useCategoryChannels } from "@/hooks/useCategoryChannels";
-import { Signal, useSignal } from "@preact/signals-react";
-import { useVirtualizer } from "@tanstack/react-virtual";
-import { memo, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import ChannelCard from "./ChannelCard";
 import { useSignals } from "@preact/signals-react/runtime";
+import { categoryId } from "@/app/categories/page";
+import { channelsList, initializeChannelsList } from "@/context/ChannelsListSignal";
+import { currentStream } from "@/context/CurrentStreamSignal";
 
-interface channelsProps {
-  categoryId: Signal<string>;
-}
 
-const Channels = ({ categoryId }: channelsProps) => {
-  const { setChannelsList } = useChannels();
-  const { setSelectedStream, selectedStream } = useSelectedStream();
+
+const Channels = () => {
+  // const { setChannelsList } = useChannels();
   const parentRef = useRef<HTMLDivElement>(null);
 
   // Fetch Category Channels
@@ -26,20 +23,13 @@ const Channels = ({ categoryId }: channelsProps) => {
     isError: channelsError,
   } = useCategoryChannels(categoryId.value);
 
-  // Synchronize context
   useEffect(() => {
-    if (channels.length > 0) setChannelsList(channels);
-  }, [channels]);
+    initializeChannelsList();
+  },[])
 
-  //   Virtulize channels list
-  //   const ITEM_SIZE = 72;
-  //   const virtualizer = useVirtualizer({
-  //     count: channels.length,
-  //     getScrollElement: () => parentRef.current,
-  //     estimateSize: () => ITEM_SIZE,
-  //     overscan: 10,
-  //     getItemKey: (index) => channels[index].stream_id,
-  //   });
+  useEffect(() => {
+    if(channels) channelsList.value = channels;
+  },[channels])
 
   useSignals();
 
@@ -59,25 +49,12 @@ const Channels = ({ categoryId }: channelsProps) => {
         </div>
       ) : (
         <div className="space-y-2 ">
-          {/* {virtualizer.getVirtualItems().map((virtualItem) => {
-            const channel = channels[virtualItem.index];
-            return (
-              <ChannelCard
-                key={virtualItem.key}
-                channel={channel}
-                isSelected={selectedStream?.stream_id === channel.stream_id}
-                setSelectedStream={setSelectedStream}
-              />
-            );
-          })} */}
           {channels.map((channel) => {
-            // const channel = channels[virtualItem.index];
             return (
               <ChannelCard
                 key={channel.stream_id}
                 channel={channel}
-                isSelected={selectedStream?.stream_id === channel.stream_id}
-                setSelectedStream={setSelectedStream}
+                isSelected={channel.stream_id === currentStream.value.stream_id}
               />
             );
           })}
